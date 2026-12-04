@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>LocalMD</title>
+<script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+</head>
+<body class="auth-page">
+<main class="auth-card">
+  <div class="brand"><span class="brand-mark">M↓</span> LocalMD</div>
+  {% if mode == 'setup' %}
+    <h1>第一次使用：設定管理密碼</h1>
+    <p class="muted">這組密碼用來登入並管理所有筆記，請妥善保存。</p>
+    {% if error %}<p class="form-error">{{ error }}</p>{% endif %}
+    <form method="post" autocomplete="off">
+      <label>管理密碼（至少 8 個字元）<input type="password" name="password" required minlength="8" autofocus autocomplete="new-password"></label>
+      <label>再輸入一次<input type="password" name="password2" required minlength="8" autocomplete="new-password"></label>
+      <button class="btn primary" type="submit">建立並開始使用</button>
+    </form>
+  {% elif mode == 'login' %}
+    <h1>登入</h1>
+    {% if error %}<p class="form-error">{{ error }}</p>{% endif %}
+    <form method="post">
+      <input type="hidden" name="next" value="{{ next or '' }}">
+      <label>管理密碼<input type="password" name="password" required autofocus autocomplete="current-password"></label>
+      <button class="btn primary" type="submit">登入</button>
+    </form>
+  {% else %}
+    <h1>找不到這個頁面</h1>
+    <p class="muted">連結可能已失效，或筆記的擁有者已停止分享。</p>
+    <p><a class="btn" href="{{ url_for('index') }}">回到首頁</a></p>
+  {% endif %}
+</main>
+</body>
+</html>

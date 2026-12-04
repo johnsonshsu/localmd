@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="base-path" content="{{ request.script_root }}">
+<title>LocalMD</title>
+<script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+<link rel="stylesheet" href="{{ url_for('static', filename='vendor/katex.min.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+</head>
+<body class="app-page">
+<div class="app" id="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-head">
+      <a class="brand" href="#/"><span class="brand-mark">M↓</span> LocalMD</a>
+      <button class="icon-btn" id="btn-theme" title="切換深色／淺色">◐</button>
+    </div>
+    <div class="side-actions">
+      <button class="btn primary" id="btn-new-note">＋ 新增筆記</button>
+      <button class="btn" id="btn-new-folder" title="新增資料夾">＋ 資料夾</button>
+      <button class="btn" id="btn-import" title="匯入 HackMD 筆記或 Markdown 檔">匯入</button>
+    </div>
+    <nav class="tree" id="tree" aria-label="筆記清單"></nav>
+    <div class="side-foot">
+      <button class="link-btn" id="btn-trash">🗑 垃圾桶 <span id="trash-count"></span></button>
+      <a class="link-btn" href="{{ url_for('api_export_all') }}" title="下載全部筆記與圖片的 ZIP 備份">⬇ 備份</a>
+      <form method="post" action="{{ url_for('logout') }}"><button class="link-btn" type="submit">登出</button></form>
+    </div>
+  </aside>
+  <section class="main" id="main">
+    <header class="toolbar" id="toolbar">
+      <button class="icon-btn" id="btn-side" title="顯示／隱藏側邊欄">☰</button>
+      <div class="note-title" id="note-title"></div>
+      <button class="link-btn alias-btn" id="btn-alias" title="設定這篇筆記的代號（書本目錄用它連到這篇筆記）"></button>
+      <div class="mode-switch" id="mode-switch" role="group" aria-label="檢視模式">
+        <button data-mode="edit" title="只顯示編輯器">編輯</button>
+        <button data-mode="both" title="編輯與預覽並排">雙欄</button>
+        <button data-mode="view" title="只顯示預覽">預覽</button>
+      </div>
+      <span class="save-status" id="save-status"></span>
+      <div class="note-actions" id="note-actions">
+        <select id="sel-viewmode" class="mode-select" title="這篇筆記的閱讀模式（分享出去也是這個模式）" aria-label="閱讀模式">
+          <option value="view">瀏覽模式</option>
+          <option value="book">書本模式</option>
+        </select>
+        <a class="btn" id="btn-view" target="_blank" title="在新分頁開啟閱讀頁面">開啟閱讀頁</a>
+        <button class="btn primary" id="btn-share">分享</button>
+        <button class="icon-btn" id="btn-more" title="更多">⋯</button>
+      </div>
+    </header>
+    <div class="format-bar" id="format-bar"></div>
+    <div class="workspace" id="workspace">
+      <div class="editor-pane" id="editor-pane"></div>
+      <div class="preview-pane" id="preview-pane"><article class="markdown-body" id="preview"></article></div>
+    </div>
+    <div class="home" id="home" hidden></div>
+  </section>
+</div>
+<input type="file" id="file-image" accept="image/*,.pdf" hidden>
+<script src="{{ url_for('static', filename='vendor/mdlib.js') }}"></script>
+<script src="{{ url_for('static', filename='vendor/editor.js') }}"></script>
+<script src="{{ url_for('static', filename='js/render.js') }}"></script>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="base-path" content="{{ request.script_root }}">
+<title>{{ title }} - LocalMD</title>
+<script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+<link rel="stylesheet" href="{{ url_for('static', filename='vendor/katex.min.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+</head>
+<body class="view-page mode-{{ cfg.mode }}{% if not cfg.owner %} shared{% endif %}">
+<header class="topbar" id="topbar"></header>
+<div class="view-layout">
+  <aside class="book-side" id="book-side" hidden></aside>
+  <main class="view-main"><article class="markdown-body" id="content"><p class="muted">載入中…</p></article>
+    <nav class="chapter-nav" id="chapter-nav" hidden></nav>
+  </main>
+  <aside class="toc-side" id="toc-side"></aside>
+</div>
+<script id="cfg" type="application/json">{{ cfg|tojson }}</script>
+<script src="{{ url_for('static', filename='vendor/mdlib.js') }}"></script>
+<script src="{{ url_for('static', filename='js/render.js') }}"></script>
+<script src="{{ url_for('static', filename='js/view.js') }}"></script>
+</body>
+</html>
